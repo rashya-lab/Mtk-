@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Pembelajaran Matematika Kelas 11: Fungsi Komposisi & Fungsi Invers</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* Pecahan bertingkat yang rapi */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.2em;
+      font-size: 0.92em;
+      line-height: 1.15;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 0.28em 2px 0.28em;
+    }
+    .frac > span:last-child {
+      padding: 2px 0.28em 0 0.28em;
+    }
+
+    /* Notasi Akar Rapi */
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: baseline;
+    }
+    .sqrt-radicand {
+      border-top: 1.5px solid currentColor;
+      padding: 0 3px;
+      margin-left: 1px;
+    }
+
+    .tab-btn-active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+    .tab-btn-inactive {
+      background-color: #ffffff;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+    .tab-btn-inactive:hover {
+      background-color: #f1f5f9;
+      color: #1e293b;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view {
+      animation: fadeSlide 0.3s ease-out forwards;
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.95); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: popScale 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- HEADER -->
+  <header class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-blue-900 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-indigo-100 text-xs font-semibold tracking-wide mb-2.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>MATEMATIKA WAJIB • KELAS 11 SMA / SMK</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">
+            Fungsi Komposisi &amp; Fungsi Invers
+          </h1>
+          <p class="mt-1.5 text-indigo-100/90 text-sm sm:text-base max-w-2xl">
+            Media pembelajaran interaktif mencakup konsep dasar himpunan, operasi komposisi, fungsi invers, contoh bertahap, mini game, dan latihan soal mandiri.
+          </p>
+        </div>
+
+        <!-- Tombol Mode Presentasi -->
+        <div class="flex items-center gap-2 self-start md:self-center">
+          <button onclick="toggleFullscreen()" id="btn-fullscreen"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+            </svg>
+            <span id="fullscreen-label">Mode Presentasi</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGASI 4 TAB UTAMA -->
+  <nav class="sticky top-0 z-30 bg-slate-50/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3" role="tablist">
+        <button id="nav-tab-1" onclick="openTab(1)"
+          class="tab-btn-active flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          <span>1. Materi Kelas 11</span>
+        </button>
+        <button id="nav-tab-2" onclick="openTab(2)"
+          class="tab-btn-inactive flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          <span>2. Contoh &amp; Pembahasan</span>
+        </button>
+        <button id="nav-tab-3" onclick="openTab(3)"
+          class="tab-btn-inactive flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          <span>3. Mini Game Interaktif</span>
+        </button>
+        <button id="nav-tab-4" onclick="openTab(4)"
+          class="tab-btn-inactive flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          <span>4. Latihan Soal (10 Soal)</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- KONTEN UTAMA -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ============================================================ -->
+    <!-- TAB 1: MATERI LENGKAP KELAS 11                               -->
+    <!-- ============================================================ -->
+    <section id="view-tab-1" class="space-y-8 animate-view">
+
+      <!-- BAGIAN A: DASAR FUNGSI -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-base">A</span>
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Konsep Dasar Relasi &amp; Fungsi</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Syarat fungsi serta pengenalan Domain, Kodomain, dan Range</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+            <p>
+              <strong>Fungsi (pemetaan)</strong> dari himpunan <em>A</em> ke himpunan <em>B</em> adalah relasi khusus yang memasangkan <strong>setiap anggota himpunan <em>A</em></strong> dengan <strong>tepat satu anggota himpunan <em>B</em></strong>.
+            </p>
+
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs sm:text-sm space-y-1">
+              <div class="font-bold">2 Syarat Utama Relasi Menjadi Fungsi:</div>
+              <ul class="list-disc list-inside space-y-1 text-amber-900">
+                <li>Semua anggota daerah asal (<em>A</em>) <strong>harus memiliki pasangan</strong> (tidak boleh ada yang jomblo/kosong).</li>
+                <li>Setiap anggota daerah asal (<em>A</em>) hanya boleh memiliki <strong>satu pasangan</strong> (tidak boleh bercabang ke dua tujuan).</li>
+              </ul>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-xs font-bold text-indigo-600 uppercase">1. Domain (D<sub>f</sub>)</div>
+                <div class="font-bold text-slate-900 mt-0.5">Daerah Asal</div>
+                <p class="text-xs text-slate-600 mt-1">Seluruh anggota himpunan awal (<em>A</em>) yang menjadi input.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-xs font-bold text-blue-600 uppercase">2. Kodomain (K<sub>f</sub>)</div>
+                <div class="font-bold text-slate-900 mt-0.5">Daerah Kawan</div>
+                <p class="text-xs text-slate-600 mt-1">Seluruh anggota himpunan tujuan (<em>B</em>).</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-xs font-bold text-emerald-600 uppercase">3. Range (R<sub>f</sub>)</div>
+                <div class="font-bold text-slate-900 mt-0.5">Daerah Hasil</div>
+                <p class="text-xs text-slate-600 mt-1">Anggota kodomain yang mendapatkan pasangan dari domain.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ilustrasi SVG Diagram Panah -->
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col items-center">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Ilustrasi Diagram Panah Fungsi f : A → B</div>
+            <svg viewBox="0 0 340 225" class="w-full max-w-xs h-auto">
+              <defs>
+                <marker id="arrow-indigo" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                  <polygon points="0 0, 8 3.5, 0 7" fill="#4f46e5" />
+                </marker>
+              </defs>
+
+              <!-- Label Himpunan -->
+              <text x="75" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#312e81">Domain (A)</text>
+              <text x="265" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Kodomain (B)</text>
+
+              <!-- Oval A -->
+              <ellipse cx="75" cy="115" rx="48" ry="82" fill="#eef2ff" stroke="#6366f1" stroke-width="2" />
+              <!-- Oval B -->
+              <ellipse cx="265" cy="115" rx="54" ry="86" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+
+              <!-- Lingkaran Range di dalam B -->
+              <ellipse cx="265" cy="98" rx="40" ry="52" fill="#d1fae5" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3" />
+              <text x="265" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">Range (R)</text>
+
+              <!-- Titik Domain -->
+              <circle cx="85" cy="68" r="4.5" fill="#4f46e5" />
+              <text x="64" y="72" font-size="13" font-weight="700" fill="#1e1b4b">1</text>
+
+              <circle cx="85" cy="115" r="4.5" fill="#4f46e5" />
+              <text x="64" y="119" font-size="13" font-weight="700" fill="#1e1b4b">2</text>
+
+              <circle cx="85" cy="162" r="4.5" fill="#4f46e5" />
+              <text x="64" y="166" font-size="13" font-weight="700" fill="#1e1b4b">3</text>
+
+              <!-- Titik Kodomain -->
+              <circle cx="250" cy="68" r="4.5" fill="#059669" />
+              <text x="264" y="72" font-size="13" font-weight="700" fill="#064e3b">a</text>
+
+              <circle cx="250" cy="100" r="4.5" fill="#059669" />
+              <text x="264" y="104" font-size="13" font-weight="700" fill="#064e3b">b</text>
+
+              <circle cx="250" cy="128" r="4.5" fill="#059669" />
+              <text x="264" y="132" font-size="13" font-weight="700" fill="#064e3b">c</text>
+
+              <circle cx="250" cy="172" r="4.5" fill="#64748b" />
+              <text x="264" y="176" font-size="13" font-weight="600" fill="#475569">d</text>
+
+              <!-- Panah Pemetaan -->
+              <line x1="90" y1="68" x2="242" y2="68" stroke="#4f46e5" stroke-width="2" marker-end="url(#arrow-indigo)" />
+              <line x1="90" y1="115" x2="242" y2="100" stroke="#4f46e5" stroke-width="2" marker-end="url(#arrow-indigo)" />
+              <line x1="90" y1="162" x2="242" y2="128" stroke="#4f46e5" stroke-width="2" marker-end="url(#arrow-indigo)" />
+
+              <!-- Label f -->
+              <text x="170" y="55" text-anchor="middle" font-size="13" font-weight="800" font-style="italic" fill="#4f46e5">f</text>
+            </svg>
+            <p class="text-[11px] text-slate-600 text-center mt-2">
+              <strong>Domain</strong> = {1, 2, 3} &nbsp;|&nbsp; <strong>Kodomain</strong> = {a, b, c, d} &nbsp;|&nbsp; <strong>Range</strong> = {a, b, c}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAGIAN B: FUNGSI KOMPOSISI -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-base">B</span>
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Fungsi Komposisi</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Penggabungan dua fungsi secara berurutan dari dalam ke luar</p>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">
+          <strong>Fungsi komposisi</strong> adalah penggabungan operasi dua fungsi atau lebih sehingga menghasilkan sebuah fungsi baru. Operasi komposisi dilambangkan dengan tanda bundaran <strong>"∘"</strong> (dibaca <em>"komposisi"</em> atau <em>"bundaran"</em>).
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+            <div class="text-xs font-bold text-indigo-700 uppercase tracking-wider mb-1">1. Komposisi f terhadap g</div>
+            <div class="text-lg sm:text-xl font-extrabold text-indigo-950 font-mono">
+              (f ∘ g)(x) = f(g(x))
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-2">
+              <strong>Urutan pengerjaan:</strong> Masukkan <em>x</em> ke fungsi <strong>g(x)</strong> terlebih dahulu, kemudian hasilnya disubstitusikan ke dalam fungsi <strong>f</strong>.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-blue-50/70 border border-blue-200">
+            <div class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-1">2. Komposisi g terhadap f</div>
+            <div class="text-lg sm:text-xl font-extrabold text-blue-950 font-mono">
+              (g ∘ f)(x) = g(f(x))
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-2">
+              <strong>Urutan pengerjaan:</strong> Masukkan <em>x</em> ke fungsi <strong>f(x)</strong> terlebih dahulu, kemudian hasilnya disubstitusikan ke dalam fungsi <strong>g</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Sifat-sifat Fungsi Komposisi -->
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+          <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">Sifat-Sifat Fungsi Komposisi</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div class="bg-white p-4 rounded-xl border border-slate-200">
+              <div class="font-bold text-rose-600 mb-1">1. Tidak Komutatif</div>
+              <div class="font-mono font-semibold text-slate-800 mb-1">(f ∘ g)(x) ≠ (g ∘ f)(x)</div>
+              <p class="text-slate-600 text-xs">Urutan pengerjaan fungsi sangat memengaruhi hasil akhir.</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200">
+              <div class="font-bold text-emerald-600 mb-1">2. Bersifat Asosiatif</div>
+              <div class="font-mono font-semibold text-slate-800 mb-1">((f ∘ g) ∘ h)(x) = (f ∘ (g ∘ h))(x)</div>
+              <p class="text-slate-600 text-xs">Pengelompokan tanda kurung pada 3 fungsi menghasilkan nilai yang sama.</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200">
+              <div class="font-bold text-indigo-600 mb-1">3. Memiliki Fungsi Identitas</div>
+              <div class="font-mono font-semibold text-slate-800 mb-1">(f ∘ I)(x) = (I ∘ f)(x) = f(x)</div>
+              <p class="text-slate-600 text-xs">Dengan <em>I(x) = x</em> sebagai fungsi identitas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAGIAN C: FUNGSI INVERS -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-base">C</span>
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Fungsi Invers (f<sup>-1</sup>)</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Kebalikan fungsi, langkah aljabar, rumus praktis, dan sifat komposisi invers</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <!-- Konsep Pertukaran Input-Output -->
+          <div class="space-y-4">
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              <strong>Fungsi invers</strong> adalah kebalikan dari fungsi asal <em>f</em>, dilambangkan dengan <strong>f<sup>-1</sup></strong>. Pada fungsi invers, posisi <strong>input (domain)</strong> dan <strong>output (range)</strong> saling bertukar tempat:
+            </p>
+
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+              <div class="text-lg sm:text-xl font-extrabold text-emerald-950 font-mono">
+                f(a) = b &nbsp;⟺&nbsp; f<sup>-1</sup>(b) = a
+              </div>
+              <p class="text-xs text-emerald-800 mt-1.5">
+                Catatan: Simbol f<sup>-1</sup>(x) dibaca <em>"f invers x"</em>, <strong>bukan</strong> 1 / f(x).
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-1.5">
+              <div class="font-bold text-slate-900">Langkah Aljabar Menentukan Rumus f<sup>-1</sup>(x):</div>
+              <ol class="list-decimal list-inside space-y-1 text-slate-700">
+                <li>Tuliskan persamaan fungsi dalam bentuk <strong>y = f(x)</strong> (atau misalkan f<sup>-1</sup>(x) = y sehingga f(y) = x).</li>
+                <li>Selesaikan persamaan secara aljabar untuk menyatakan <strong>x dalam variabel y</strong>.</li>
+                <li>Ganti variabel <strong>x</strong> menjadi <strong>f<sup>-1</sup>(x)</strong> dan <strong>y</strong> menjadi <strong>x</strong>.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Rumus Praktis & Sifat Komposisi Invers -->
+          <div class="space-y-4">
+            <div class="text-sm font-bold text-slate-900">Rumus Praktis Bentuk Khusus &amp; Sifat Invers Komposisi:</div>
+
+            <!-- Rumus Linear -->
+            <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-indigo-700 uppercase">Fungsi Linear</span>
+                <div class="text-sm font-semibold text-slate-800">Jika f(x) = ax + b (a ≠ 0)</div>
+              </div>
+              <div class="text-base font-bold text-indigo-950 bg-white px-3.5 py-2 rounded-lg border border-indigo-100">
+                f<sup>-1</sup>(x) = <span class="frac"><span>x − b</span><span>a</span></span>
+              </div>
+            </div>
+
+            <!-- Rumus Pecahan -->
+            <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-indigo-700 uppercase">Fungsi Pecahan (Rasional)</span>
+                <div class="text-sm font-semibold text-slate-800">
+                  Jika f(x) = <span class="frac"><span>ax + b</span><span>cx + d</span></span>
+                </div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Tukar posisi a &amp; d lalu beri tanda negatif (−)</div>
+              </div>
+              <div class="text-base font-bold text-indigo-950 bg-white px-3.5 py-2 rounded-lg border border-indigo-100">
+                f<sup>-1</sup>(x) = <span class="frac"><span>−dx + b</span><span>cx − a</span></span>
+              </div>
+            </div>
+
+            <!-- Sifat Invers Komposisi -->
+            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+              <div class="text-xs font-bold text-amber-800 uppercase mb-1">Sifat Invers Fungsi Komposisi (Urutan Dibalik)</div>
+              <div class="text-sm sm:text-base font-bold text-amber-950 font-mono">
+                (g ∘ f)<sup>-1</sup>(x) = (f<sup>-1</sup> ∘ g<sup>-1</sup>)(x)
+              </div>
+              <div class="text-sm sm:text-base font-bold text-amber-950 font-mono mt-1">
+                (f ∘ g)<sup>-1</sup>(x) = (g<sup>-1</sup> ∘ f<sup>-1</sup>)(x)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 2: CONTOH SOAL & PEMBAHASAN BERTAHAP                     -->
+    <!-- ============================================================ -->
+    <section id="view-tab-2" class="hidden space-y-5 animate-view">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Contoh Soal &amp; Pembahasan Bertahap</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Klik tombol pada setiap kartu untuk membuka atau menutup langkah penyelesaiannya.</p>
+        </div>
+        <button onclick="toggleAllExamples()" id="btn-toggle-all-ex"
+          class="self-start sm:self-center px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition cursor-pointer">
+          Buka Semua Pembahasan
+        </button>
+      </div>
+
+      <!-- Contoh 1 -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold">Contoh 1 • Menentukan (f ∘ g)(x) dan (g ∘ f)(x)</span>
+          <span class="text-xs text-slate-400">Komposisi Fungsi Linear</span>
+        </div>
+        <p class="text-sm sm:text-base font-medium text-slate-800 mb-4">
+          Diketahui <strong>f(x) = 3x − 2</strong> dan <strong>g(x) = 2x + 5</strong>. Tentukan rumus dari <strong>(f ∘ g)(x)</strong> dan <strong>(g ∘ f)(x)</strong>!
+        </p>
+        <button onclick="toggleEx('ex-1', this)"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <span>Lihat Pembahasan</span>
+          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="ex-1" class="ex-panel hidden mt-4 pt-4 border-t border-slate-100 bg-slate-50 p-4 rounded-xl text-sm text-slate-700 space-y-3">
+          <div>
+            <div class="font-bold text-indigo-700">1. Mencari (f ∘ g)(x) = f(g(x)):</div>
+            <p>Masukkan g(x) = 2x + 5 menggantikan posisi x pada f(x) = 3x − 2:</p>
+            <div class="font-mono bg-white p-3 rounded-lg border border-slate-200 mt-1">
+              (f ∘ g)(x) = f(2x + 5)<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 3(2x + 5) − 2<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 6x + 15 − 2 = <strong>6x + 13</strong>
+            </div>
+          </div>
+          <div>
+            <div class="font-bold text-blue-700">2. Mencari (g ∘ f)(x) = g(f(x)):</div>
+            <p>Masukkan f(x) = 3x − 2 menggantikan posisi x pada g(x) = 2x + 5:</p>
+            <div class="font-mono bg-white p-3 rounded-lg border border-slate-200 mt-1">
+              (g ∘ f)(x) = g(3x − 2)<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 2(3x − 2) + 5<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 6x − 4 + 5 = <strong>6x + 1</strong>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500">Perhatikan bahwa (f ∘ g)(x) ≠ (g ∘ f)(x), membuktikan sifat tidak komutatif.</p>
+        </div>
+      </div>
+
+      <!-- Contoh 2 -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">Contoh 2 • Mencari Fungsi Awal f(x) dari Komposisi</span>
+          <span class="text-xs text-slate-400">Metode Pemisalan</span>
+        </div>
+        <p class="text-sm sm:text-base font-medium text-slate-800 mb-4">
+          Diketahui <strong>g(x) = x + 4</strong> dan <strong>(f ∘ g)(x) = 2x<sup>2</sup> + 13x + 15</strong>. Tentukan rumus fungsi <strong>f(x)</strong>!
+        </p>
+        <button onclick="toggleEx('ex-2', this)"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <span>Lihat Pembahasan</span>
+          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="ex-2" class="ex-panel hidden mt-4 pt-4 border-t border-slate-100 bg-slate-50 p-4 rounded-xl text-sm text-slate-700 space-y-2.5">
+          <p><strong>Langkah 1:</strong> Tuliskan definisi komposisi: f(g(x)) = 2x<sup>2</sup> + 13x + 15, sehingga f(x + 4) = 2x<sup>2</sup> + 13x + 15.</p>
+          <p><strong>Langkah 2:</strong> Misalkan bagian dalam kurung: <strong>t = x + 4</strong>, maka <strong>x = t − 4</strong>.</p>
+          <p><strong>Langkah 3:</strong> Substitusikan x = t − 4 ke ruas kanan:</p>
+          <div class="font-mono bg-white p-3 rounded-lg border border-slate-200">
+            f(t) = 2(t − 4)<sup>2</sup> + 13(t − 4) + 15<br>
+            f(t) = 2(t<sup>2</sup> − 8t + 16) + 13t − 52 + 15<br>
+            f(t) = 2t<sup>2</sup> − 16t + 32 + 13t − 37<br>
+            f(t) = 2t<sup>2</sup> − 3t − 5
+          </div>
+          <div class="p-3 rounded-lg bg-emerald-100/80 text-emerald-950 font-bold">
+            Kesimpulan (ganti t menjadi x): f(x) = 2x<sup>2</sup> − 3x − 5
+          </div>
+        </div>
+      </div>
+
+      <!-- Contoh 3 -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">Contoh 3 • Invers Fungsi Linear &amp; Fungsi Bentuk Akar</span>
+          <span class="text-xs text-slate-400">Langkah Aljabar</span>
+        </div>
+        <p class="text-sm sm:text-base font-medium text-slate-800 mb-4">
+          Tentukan rumus fungsi invers f<sup>-1</sup>(x) dari:<br>
+          (a) <strong>f(x) = 2x − 3</strong> &nbsp;&nbsp;&nbsp;&nbsp; (b) <strong>f(x) = <span class="sqrt-wrap">√<span class="sqrt-radicand">x<sup>3</sup> − 4</span></span> + 5</strong>
+        </p>
+        <button onclick="toggleEx('ex-3', this)"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <span>Lihat Pembahasan</span>
+          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="ex-3" class="ex-panel hidden mt-4 pt-4 border-t border-slate-100 bg-slate-50 p-4 rounded-xl text-sm text-slate-700 space-y-3">
+          <div>
+            <div class="font-bold text-emerald-700">Bagian (a): f(x) = 2x − 3</div>
+            <p>Misalkan f<sup>-1</sup>(x) = y ⟺ f(y) = x:</p>
+            <div class="font-mono bg-white p-3 rounded-lg border border-slate-200 mt-1">
+              2y − 3 = x &nbsp;⟹&nbsp; 2y = x + 3 &nbsp;⟹&nbsp; y = <span class="frac"><span>x + 3</span><span>2</span></span>
+            </div>
+            <p class="mt-1 font-semibold">Jadi, f<sup>-1</sup>(x) = <span class="frac"><span>x + 3</span><span>2</span></span></p>
+          </div>
+          <div>
+            <div class="font-bold text-emerald-700">Bagian (b): f(x) = <span class="sqrt-wrap">√<span class="sqrt-radicand">x<sup>3</sup> − 4</span></span> + 5</div>
+            <p>Misalkan f(y) = x, lalu pindahkan konstanta dan kuadratkan kedua ruas:</p>
+            <div class="font-mono bg-white p-3 rounded-lg border border-slate-200 mt-1 space-y-1">
+              <div><span class="sqrt-wrap">√<span class="sqrt-radicand">y<sup>3</sup> − 4</span></span> + 5 = x</div>
+              <div><span class="sqrt-wrap">√<span class="sqrt-radicand">y<sup>3</sup> − 4</span></span> = x − 5 &nbsp;<em>(kuadratkan kedua ruas)</em></div>
+              <div>y<sup>3</sup> − 4 = (x − 5)<sup>2</sup> &nbsp;⟹&nbsp; y<sup>3</sup> = (x − 5)<sup>2</sup> + 4</div>
+            </div>
+            <p class="mt-1 font-semibold">Tarik akar pangkat tiga: f<sup>-1</sup>(x) = <sup>3</sup><span class="sqrt-wrap">√<span class="sqrt-radicand">(x − 5)<sup>2</sup> + 4</span></span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contoh 4 -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">Contoh 4 • Invers Fungsi Pecahan (Rasional)</span>
+          <span class="text-xs text-slate-400">Cara Aljabar &amp; Cara Praktis</span>
+        </div>
+        <p class="text-sm sm:text-base font-medium text-slate-800 mb-4">
+          Diketahui fungsi pecahan <strong>f(x) = <span class="frac"><span>3x + 4</span><span>2x − 5</span></span></strong> dengan x ≠ <span class="frac"><span>5</span><span>2</span></span>. Tentukan rumus fungsi invers <strong>f<sup>-1</sup>(x)</strong>!
+        </p>
+        <button onclick="toggleEx('ex-4', this)"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <span>Lihat Pembahasan</span>
+          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="ex-4" class="ex-panel hidden mt-4 pt-4 border-t border-slate-100 bg-slate-50 p-4 rounded-xl text-sm text-slate-700 space-y-3">
+          <div>
+            <div class="font-bold text-slate-900">Cara 1: Uraian Aljabar</div>
+            <div class="font-mono bg-white p-3 rounded-lg border border-slate-200 mt-1 space-y-1">
+              <div>y = <span class="frac"><span>3x + 4</span><span>2x − 5</span></span></div>
+              <div>y(2x − 5) = 3x + 4 &nbsp;⟹&nbsp; 2xy − 5y = 3x + 4</div>
+              <div>2xy − 3x = 5y + 4 &nbsp;⟹&nbsp; x(2y − 3) = 5y + 4</div>
+              <div>x = <span class="frac"><span>5y + 4</span><span>2y − 3</span></span></div>
+            </div>
+          </div>
+          <div>
+            <div class="font-bold text-indigo-700">Cara 2: Rumus Praktis Pertukaran Koefisien</div>
+            <p>Dari f(x) = <span class="frac"><span>3x + 4</span><span>2x − 5</span></span>, diperoleh a = 3, b = 4, c = 2, dan d = −5. Tukar a dan d lalu kalikan negatif (−):</p>
+            <div class="p-3 rounded-lg bg-emerald-100/80 text-emerald-950 font-bold mt-1">
+              f<sup>-1</sup>(x) = <span class="frac"><span>−(−5)x + 4</span><span>2x − 3</span></span> = <span class="frac"><span>5x + 4</span><span>2x − 3</span></span> &nbsp;(untuk x ≠ <span class="frac"><span>3</span><span>2</span></span>)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contoh 5 -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Contoh 5 • Menentukan Nilai Invers f<sup>-1</sup>(k)</span>
+          <span class="text-xs text-slate-400">Sifat Pertukaran Input-Output</span>
+        </div>
+        <p class="text-sm sm:text-base font-medium text-slate-800 mb-4">
+          Diketahui fungsi eksponen <strong>f(x) = 2<sup>x</sup> − 3</strong>. Hitunglah nilai dari <strong>f<sup>-1</sup>(5)</strong>!
+        </p>
+        <button onclick="toggleEx('ex-5', this)"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <span>Lihat Pembahasan</span>
+          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="ex-5" class="ex-panel hidden mt-4 pt-4 border-t border-slate-100 bg-slate-50 p-4 rounded-xl text-sm text-slate-700 space-y-2">
+          <p><strong>Langkah 1:</strong> Misalkan nilai yang dicari adalah <em>a</em>, sehingga <strong>f<sup>-1</sup>(5) = a</strong>.</p>
+          <p><strong>Langkah 2:</strong> Gunakan sifat pertukaran input-output fungsi invers: <strong>f(a) = 5</strong>.</p>
+          <p><strong>Langkah 3:</strong> Substitusikan <em>a</em> ke rumus fungsi f(x) = 2<sup>x</sup> − 3:</p>
+          <div class="font-mono bg-white p-3 rounded-lg border border-slate-200">
+            2<sup>a</sup> − 3 = 5<br>
+            2<sup>a</sup> = 5 + 3<br>
+            2<sup>a</sup> = 8 &nbsp;⟹&nbsp; 2<sup>a</sup> = 2<sup>3</sup> &nbsp;⟹&nbsp; <strong>a = 3</strong>
+          </div>
+          <div class="p-3 rounded-lg bg-emerald-100/80 text-emerald-950 font-bold">
+            Kesimpulan: f<sup>-1</sup>(5) = 3
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 3: MINI GAME INTERAKTIF                                  -->
+    <!-- ============================================================ -->
+    <section id="view-tab-3" class="hidden space-y-8 animate-view">
+
+      <!-- MODE 1: SIMULATOR MESIN KOMPOSISI & INVERS -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-xs font-bold mb-1">MODE 1 • LABORATORIUM VISUAL</span>
+            <h2 class="text-xl font-bold text-slate-900">Mesin Komposisi (g ∘ f)(x) &amp; Mesin Invers f<sup>-1</sup>(y)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Masukkan angka input untuk melihat proses berantai dua fungsi sekaligus kebalikannya.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setMachinePreset(0)" id="m-preset-0"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-xs transition cursor-pointer">
+              Paket 1: f(x)=2x−3, g(x)=x+4
+            </button>
+            <button onclick="setMachinePreset(1)" id="m-preset-1"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+              Paket 2: f(x)=x<sup>2</sup>+1, g(x)=3x−2
+            </button>
+            <button onclick="setMachinePreset(2)" id="m-preset-2"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+              Paket 3: f(x)=2<sup>x</sup>−3, g(x)=4x
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Panel Input -->
+          <div class="lg:col-span-4 bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-4">
+            <div>
+              <label for="machine-x" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                Masukkan Angka Input (x)
+              </label>
+              <div class="flex items-center gap-2">
+                <input type="number" id="machine-x" value="4" step="1" oninput="runMachineSim()"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white font-mono font-bold text-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button onclick="randomMachineX()" title="Acak Nilai x"
+                  class="px-3.5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-sm font-bold transition cursor-pointer">
+                  Acak
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-200 space-y-1.5 text-xs">
+              <div class="flex justify-between">
+                <span class="text-slate-500">Fungsi Pertama f(x):</span>
+                <span id="m-desc-f" class="font-mono font-bold text-indigo-700">2x − 3</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Fungsi Kedua g(x):</span>
+                <span id="m-desc-g" class="font-mono font-bold text-blue-700">x + 4</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Invers Pertama f<sup>-1</sup>(y):</span>
+                <span id="m-desc-finv" class="font-mono font-bold text-emerald-700">(y + 3) / 2</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Diagram Alur Mesin -->
+          <div class="lg:col-span-8 space-y-4">
+            <!-- Alur Komposisi Maju -->
+            <div class="p-5 rounded-2xl bg-gradient-to-r from-indigo-50 via-white to-blue-50 border border-indigo-200">
+              <div class="text-xs font-bold text-indigo-700 uppercase tracking-wider mb-3">
+                Alur Komposisi Maju: x → f(x) → g(f(x))
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 items-center text-center">
+                <div class="p-3 rounded-xl bg-white border-2 border-indigo-300 shadow-xs">
+                  <div class="text-[10px] font-bold text-slate-400">INPUT x</div>
+                  <div id="m-val-x" class="text-xl font-mono font-extrabold text-slate-900">4</div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-indigo-600 text-white shadow-sm">
+                  <div class="text-[10px] font-bold text-indigo-200">MESIN f(x)</div>
+                  <div id="m-step-f" class="text-xs font-mono font-semibold mt-0.5">2(4) − 3</div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-white border-2 border-emerald-400 shadow-xs">
+                  <div class="text-[10px] font-bold text-emerald-600">HASIL y = f(x)</div>
+                  <div id="m-val-y" class="text-xl font-mono font-extrabold text-emerald-700">5</div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-blue-600 text-white shadow-sm">
+                  <div class="text-[10px] font-bold text-blue-200">MESIN g(y)</div>
+                  <div id="m-step-g" class="text-xs font-mono font-semibold mt-0.5">5 + 4</div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-amber-50 border-2 border-amber-400 shadow-xs">
+                  <div class="text-[10px] font-bold text-amber-700">(g ∘ f)(x)</div>
+                  <div id="m-val-z" class="text-xl font-mono font-extrabold text-amber-950">9</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Alur Mesin Balik (Invers f^-1) -->
+            <div class="p-5 rounded-2xl bg-gradient-to-r from-emerald-50 via-white to-teal-50 border border-emerald-200">
+              <div class="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-3">
+                Pembuktian Mesin Invers: y → f<sup>-1</sup>(y) → Kembali ke x
+              </div>
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-center">
+                <div class="w-full sm:w-32 p-3 rounded-xl bg-white border-2 border-emerald-400">
+                  <div class="text-[10px] font-bold text-slate-400">INPUT INVERS (y)</div>
+                  <div id="m-inv-in" class="text-lg font-mono font-extrabold text-emerald-700">5</div>
+                </div>
+                <div class="text-emerald-600 font-bold">━━▶</div>
+                <div class="w-full sm:flex-1 p-3 rounded-xl bg-emerald-600 text-white">
+                  <div class="text-[10px] font-bold text-emerald-100">PROSES f<sup>-1</sup>(y)</div>
+                  <div id="m-inv-step" class="text-xs sm:text-sm font-mono font-semibold mt-0.5">f⁻¹(5) = (5 + 3) / 2</div>
+                </div>
+                <div class="text-emerald-600 font-bold">━━▶</div>
+                <div class="w-full sm:w-32 p-3 rounded-xl bg-white border-2 border-indigo-300">
+                  <div class="text-[10px] font-bold text-slate-400">KEMBALI KE (x)</div>
+                  <div id="m-inv-out" class="text-lg font-mono font-extrabold text-slate-900">4</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE 2: MINI GAME TANTANGAN KILAT -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border-2 border-indigo-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-xs font-bold mb-1">MODE 2 • TANTANGAN KELAS</span>
+            <h2 class="text-xl font-bold text-slate-900">Tantangan Kilat: Tebak Output Komposisi &amp; Invers</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Selesaikan 10 ronde berhitung cepat dengan 3 nyawa. Cocok didemonstrasikan di depan kelas!</p>
+          </div>
+
+          <!-- Status Nyawa, Ronde, Skor -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700 flex items-center gap-1.5">
+              <span>Nyawa:</span>
+              <span id="game-lives" class="text-base tracking-widest">❤️❤️❤️</span>
+            </div>
+            <div class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700">
+              Ronde: <span id="game-round" class="font-mono">1</span>/10
+            </div>
+            <div class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow-xs">
+              Skor: <span id="game-score" class="font-mono text-sm">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Area Bermain -->
+        <div id="game-play-area" class="mt-6 max-w-2xl mx-auto text-center space-y-5">
+          <div class="flex items-center justify-center gap-2">
+            <span id="game-badge-type" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
+              Tipe: Pertukaran Invers
+            </span>
+            <span id="game-streak-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+              🔥 Kombo x2
+            </span>
+          </div>
+
+          <div id="game-prompt" class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">
+            <!-- Soal Game dirender via JS -->
+          </div>
+
+          <!-- 4 Pilihan Jawaban Cepat -->
+          <div id="game-choices" class="grid grid-cols-2 gap-3 sm:gap-4">
+            <!-- Tombol pilihan dirender via JS -->
+          </div>
+
+          <div id="game-feedback" class="hidden p-3.5 rounded-xl text-sm font-bold"></div>
+        </div>
+
+        <!-- Area Game Over / Menang -->
+        <div id="game-end-area" class="hidden mt-6 max-w-lg mx-auto text-center space-y-4 py-4">
+          <div id="game-end-icon" class="text-5xl">🎉</div>
+          <h3 id="game-end-title" class="text-2xl font-extrabold text-slate-900">Tantangan Selesai!</h3>
+          <p id="game-end-desc" class="text-sm text-slate-600"></p>
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 inline-block px-8">
+            <div class="text-xs font-bold text-indigo-600 uppercase">Total Skor Akhir</div>
+            <div id="game-final-score" class="text-3xl font-extrabold font-mono text-indigo-950 mt-1">0</div>
+          </div>
+          <div>
+            <button onclick="startNewGame()"
+              class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition cursor-pointer">
+              Main Lagi (Soal Baru)
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 4: LATIHAN SOAL MANDIRI (10 SOAL KELAS 11)               -->
+    <!-- ============================================================ -->
+    <section id="view-tab-4" class="hidden space-y-6 animate-view">
+
+      <!-- Bar Status Latihan -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">Latihan Soal Mandiri Kelas 11</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Pilih jawaban yang paling tepat untuk melihat pembahasan lengkap setiap nomor.</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">
+            Benar: <span id="quiz-correct-count" class="font-mono text-sm">0</span> / 10
+          </div>
+          <button onclick="resetQuiz()"
+            class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700 transition cursor-pointer">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+        <div id="quiz-progress" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+      </div>
+
+      <!-- Navigasi Nomor Cepat (1 - 10) -->
+      <div id="quiz-number-pills" class="flex flex-wrap gap-2">
+        <!-- Dirender oleh JS -->
+      </div>
+
+      <!-- Kartu Soal Aktif -->
+      <div id="quiz-active-box" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span id="quiz-topic-badge" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold">
+            Topik
+          </span>
+          <span id="quiz-counter" class="text-xs font-mono font-bold text-slate-400">
+            Soal 1 dari 10
+          </span>
+        </div>
+
+        <div id="quiz-question-html" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed mb-6">
+          <!-- Dirender oleh JS -->
+        </div>
+
+        <div id="quiz-options-list" class="space-y-3">
+          <!-- Dirender oleh JS -->
+        </div>
+
+        <!-- Kotak Pembahasan -->
+        <div id="quiz-explanation-box" class="hidden mt-6 p-5 rounded-2xl border">
+          <div id="quiz-exp-title" class="font-bold text-sm sm:text-base mb-1.5"></div>
+          <div id="quiz-exp-text" class="text-xs sm:text-sm leading-relaxed space-y-1.5"></div>
+        </div>
+
+        <!-- Tombol Sebelumnya / Berikutnya -->
+        <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+          <button id="quiz-btn-prev" onclick="navigateQuiz(-1)"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-semibold disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">
+            ← Sebelumnya
+          </button>
+          <button id="quiz-btn-next" onclick="navigateQuiz(1)"
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer">
+            Selanjutnya →
+          </button>
+        </div>
+      </div>
+
+      <!-- Kartu Ringkasan Akhir -->
+      <div id="quiz-result-box" class="hidden bg-white rounded-2xl p-8 shadow-sm border border-slate-200 text-center space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-3xl font-extrabold">
+          ★
+        </div>
+        <div>
+          <h3 class="text-2xl font-extrabold text-slate-900">Hasil Latihan Mandiri</h3>
+          <p class="text-sm text-slate-500 mt-1">Rekap evaluasi materi Fungsi Komposisi &amp; Fungsi Invers Kelas 11</p>
+        </div>
+
+        <div class="max-w-md mx-auto grid grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div>
+            <div class="text-xs text-slate-500">Benar</div>
+            <div id="res-correct" class="text-2xl font-extrabold text-emerald-600 font-mono">0</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500">Salah</div>
+            <div id="res-wrong" class="text-2xl font-extrabold text-rose-600 font-mono">0</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500">Nilai</div>
+            <div id="res-score" class="text-2xl font-extrabold text-indigo-600 font-mono">0</div>
+          </div>
+        </div>
+
+        <p id="res-message" class="text-sm text-slate-700 max-w-lg mx-auto leading-relaxed"></p>
+
+        <div class="pt-2 flex flex-wrap justify-center gap-3">
+          <button onclick="reviewQuizAnswers()"
+            class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer">
+            Tinjau Kembali Soal
+          </button>
+          <button onclick="resetQuiz()"
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+            Ulangi Latihan
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Media Pembelajaran Matematika Kelas 11 SMA/SMK — Fungsi Komposisi &amp; Fungsi Invers</span>
+      <span>Disusun terstruktur untuk pembelajaran kelas &amp; presentasi</span>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // ============================================================
+    // 1. NAVIGASI TAB & MODE LAYAR PENUH
+    // ============================================================
+    function openTab(index) {
+      for (let i = 1; i <= 4; i++) {
+        const view = document.getElementById(`view-tab-${i}`);
+        const btn = document.getElementById(`nav-tab-${i}`);
+        if (i === index) {
+          view.classList.remove('hidden');
+          btn.classList.remove('tab-btn-inactive');
+          btn.classList.add('tab-btn-active');
+        } else {
+          view.classList.add('hidden');
+          btn.classList.remove('tab-btn-active');
+          btn.classList.add('tab-btn-inactive');
+        }
+      }
+    }
+
+    function toggleFullscreen() {
+      const label = document.getElementById('fullscreen-label');
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().then(() => {
+          label.textContent = "Keluar Layar Penuh";
+        }).catch(() => {});
+      } else {
+        document.exitFullscreen().then(() => {
+          label.textContent = "Mode Presentasi";
+        }).catch(() => {});
+      }
+    }
+
+    // ============================================================
+    // 2. ACCORDION CONTOH SOAL (TAB 2)
+    // ============================================================
+    let allExamplesOpen = false;
+
+    function toggleEx(id, btn) {
+      const panel = document.getElementById(id);
+      const arrow = btn.querySelector('svg');
+      const isHidden = panel.classList.contains('hidden');
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        arrow.classList.add('rotate-180');
+      } else {
+        panel.classList.add('hidden');
+        arrow.classList.remove('rotate-180');
+      }
+    }
+
+    function toggleAllExamples() {
+      allExamplesOpen = !allExamplesOpen;
+      const panels = document.querySelectorAll('.ex-panel');
+      const btnToggleAll = document.getElementById('btn-toggle-all-ex');
+      panels.forEach(p => {
+        const arrow = p.previousElementSibling.querySelector('svg');
+        if (allExamplesOpen) {
+          p.classList.remove('hidden');
+          if (arrow) arrow.classList.add('rotate-180');
+        } else {
+          p.classList.add('hidden');
+          if (arrow) arrow.classList.remove('rotate-180');
+        }
+      });
+      btnToggleAll.textContent = allExamplesOpen ? "Tutup Semua Pembahasan" : "Buka Semua Pembahasan";
+    }
+
+    // ============================================================
+    // 3. MINI GAME MODE 1: SIMULATOR MESIN KOMPOSISI & INVERS
+    // ============================================================
+    const machinePresets = [
+      {
+        fText: "2x − 3",
+        gText: "x + 4",
+        finvText: "(y + 3) / 2",
+        f: x => 2 * x - 3,
+        g: y => y + 4,
+        finv: y => (y + 3) / 2,
+        stepF: x => `2(${x}) − 3 = ${2 * x - 3}`,
+        stepG: y => `${y} + 4 = ${y + 4}`,
+        stepInv: y => `f⁻¹(${y}) = (${y} + 3) / 2`
+      },
+      {
+        fText: "x² + 1",
+        gText: "3x − 2",
+        finvText: "√(y − 1)",
+        f: x => x * x + 1,
+        g: y => 3 * y - 2,
+        finv: y => Math.sqrt(y - 1),
+        stepF: x => `(${x})² + 1 = ${x * x + 1}`,
+        stepG: y => `3(${y}) − 2 = ${3 * y - 2}`,
+        stepInv: y => `f⁻¹(${y}) = √(${y} − 1)`
+      },
+      {
+        fText: "2ˣ − 3",
+        gText: "4x",
+        finvText: "²log(y + 3)",
+        f: x => Math.pow(2, x) - 3,
+        g: y => 4 * y,
+        finv: y => Math.log2(y + 3),
+        stepF: x => `2^(${x}) − 3 = ${Math.pow(2, x) - 3}`,
+        stepG: y => `4(${y}) = ${4 * y}`,
+        stepInv: y => `f⁻¹(${y}) = ²log(${y} + 3)`
+      }
+    ];
+
+    let activePresetIdx = 0;
+
+    function setMachinePreset(idx) {
+      activePresetIdx = idx;
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`m-preset-${i}`);
+        if (i === idx) {
+          btn.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-xs transition cursor-pointer";
+        } else {
+          btn.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer";
+        }
+      }
+      const p = machinePresets[idx];
+      document.getElementById('m-desc-f').textContent = p.fText;
+      document.getElementById('m-desc-g').textContent = p.gText;
+      document.getElementById('m-desc-finv').textContent = p.finvText;
+      if (idx === 1 && parseFloat(document.getElementById('machine-x').value) < 0) {
+        document.getElementById('machine-x').value = 3;
+      }
+      runMachineSim();
+    }
+
+    function randomMachineX() {
+      const min = activePresetIdx === 1 ? 0 : -2;
+      const max = activePresetIdx === 2 ? 5 : 7;
+      const rnd = Math.floor(Math.random() * (max - min + 1)) + min;
+      document.getElementById('machine-x').value = rnd;
+      runMachineSim();
+    }
+
+    function fmtNum(n) {
+      if (!Number.isFinite(n)) return "—";
+      return Number.isInteger(n) ? n.toString() : parseFloat(n.toFixed(2)).toString();
+    }
+
+    function runMachineSim() {
+      const p = machinePresets[activePresetIdx];
+      let x = parseFloat(document.getElementById('machine-x').value);
+      if (isNaN(x)) x = 0;
+
+      const y = p.f(x);
+      const z = p.g(y);
+      const invOut = activePresetIdx === 1 ? Math.abs(x) : p.finv(y);
+
+      document.getElementById('m-val-x').textContent = fmtNum(x);
+      document.getElementById('m-step-f').textContent = p.stepF(fmtNum(x));
+      document.getElementById('m-val-y').textContent = fmtNum(y);
+      document.getElementById('m-step-g').textContent = p.stepG(fmtNum(y));
+      document.getElementById('m-val-z').textContent = fmtNum(z);
+
+      document.getElementById('m-inv-in').textContent = fmtNum(y);
+      document.getElementById('m-inv-step').textContent = p.stepInv(fmtNum(y));
+      document.getElementById('m-inv-out').textContent = fmtNum(invOut);
+    }
+
+    // ============================================================
+    // 4. MINI GAME MODE 2: TANTANGAN KILAT 10 RONDE
+    // ============================================================
+    let gameState = {
+      round: 1,
+      maxRounds: 10,
+      lives: 3,
+      score: 0,
+      streak: 0,
+      currentAnswer: 0,
+      locked: false
+    };
+
+    function generateGameQuestion() {
+      const type = Math.floor(Math.random() * 4); // 0..3
+      let badge = "";
+      let prompt = "";
+      let answer = 0;
+
+      if (type === 0) {
+        // Pertukaran langsung f(a) = b => f^-1(b) = a
+        const a = Math.floor(Math.random() * 11) - 3; // -3..7
+        const m = Math.floor(Math.random() * 4) + 2; // 2..5
+        const c = Math.floor(Math.random() * 9) - 4;
+        const b = m * a + c;
+        badge = "Tipe 1 • Pertukaran Invers";
+        prompt = `Diketahui <strong>f(${a}) = ${b}</strong>.<br>Berapakah nilai dari <strong>f<sup>-1</sup>(${b})</strong>?`;
+        answer = a;
+      } else if (type === 1) {
+        // Hitung invers fungsi linear f(x) = mx + c
+        const m = Math.floor(Math.random() * 4) + 2; // 2..5
+        const target = Math.floor(Math.random() * 8) - 2; // -2..5
+        const c = Math.floor(Math.random() * 9) - 4;
+        const yVal = m * target + c;
+        const signC = c >= 0 ? `+ ${c}` : `− ${Math.abs(c)}`;
+        badge = "Tipe 2 • Nilai Invers Linear";
+        prompt = `Jika <strong>f(x) = ${m}x ${signC}</strong>,<br>berapakah nilai dari <strong>f<sup>-1</sup>(${yVal})</strong>?`;
+        answer = target;
+      } else if (type === 2) {
+        // Hitung komposisi (g o f)(k)
+        const k = Math.floor(Math.random() * 5) + 1; // 1..5
+        const a = Math.floor(Math.random() * 3) + 2; // 2..4
+        const b = Math.floor(Math.random() * 5) - 2;
+        const fk = a * k + b;
+        const gk = fk * 2 - 1;
+        const signB = b >= 0 ? `+ ${b}` : `− ${Math.abs(b)}`;
+        badge = "Tipe 3 • Komposisi (g ∘ f)(x)";
+        prompt = `Diketahui <strong>f(x) = ${a}x ${signB}</strong> dan <strong>g(x) = 2x − 1</strong>.<br>Nilai dari <strong>(g ∘ f)(${k})</strong> adalah...`;
+        answer = gk;
+      } else {
+        // Eksponen sederhana f(x) = 2^x + c
+        const exp = Math.floor(Math.random() * 4) + 1; // 1..4
+        const c = Math.floor(Math.random() * 7) - 3;
+        const yVal = Math.pow(2, exp) + c;
+        const signC = c >= 0 ? `+ ${c}` : `− ${Math.abs(c)}`;
+        badge = "Tipe 4 • Invers Eksponen";
+        prompt = `Diketahui <strong>f(x) = 2<sup>x</sup> ${signC}</strong>.<br>Nilai dari <strong>f<sup>-1</sup>(${yVal})</strong> adalah...`;
+        answer = exp;
+      }
+
+      // Buat 3 pengecoh unik
+      const choicesSet = new Set([answer]);
+      while (choicesSet.size < 4) {
+        const offset = Math.floor(Math.random() * 9) - 4;
+        if (offset !== 0) choicesSet.add(answer + offset);
+      }
+      const choices = Array.from(choicesSet).sort(() => Math.random() - 0.5);
+
+      gameState.currentAnswer = answer;
+      gameState.locked = false;
+
+      document.getElementById('game-badge-type').textContent = badge;
+      document.getElementById('game-prompt').innerHTML = prompt;
+
+      const fb = document.getElementById('game-feedback');
+      fb.classList.add('hidden');
+
+      const choicesBox = document.getElementById('game-choices');
+      choicesBox.innerHTML = '';
+      choices.forEach(val => {
+        const btn = document.createElement('button');
+        btn.className = "py-4 px-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-500 hover:bg-indigo-50/50 text-lg font-mono font-extrabold text-slate-900 transition cursor-pointer";
+        btn.textContent = val;
+        btn.onclick = () => submitGameChoice(val, btn);
+        choicesBox.appendChild(btn);
+      });
+    }
+
+    function submitGameChoice(selected, clickedBtn) {
+      if (gameState.locked) return;
+      gameState.locked = true;
+
+      const isCorrect = selected === gameState.currentAnswer;
+      const fb = document.getElementById('game-feedback');
+      const allBtns = document.getElementById('game-choices').querySelectorAll('button');
+
+      allBtns.forEach(b => {
+        b.disabled = true;
+        const bVal = parseInt(b.textContent, 10);
+        if (bVal === gameState.currentAnswer) {
+          b.className = "py-4 px-5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-lg font-mono font-extrabold text-emerald-800 animate-pop";
+        } else if (b === clickedBtn && !isCorrect) {
+          b.className = "py-4 px-5 rounded-2xl border-2 border-rose-500 bg-rose-50 text-lg font-mono font-extrabold text-rose-800";
+        } else {
+          b.className = "py-4 px-5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-lg font-mono font-bold text-slate-400 opacity-60";
+        }
+      });
+
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        gameState.streak++;
+        const bonus = gameState.streak >= 2 ? 15 : 10;
+        gameState.score += bonus;
+        fb.className = "p-3.5 rounded-xl text-sm font-bold bg-emerald-100 text-emerald-900";
+        fb.textContent = gameState.streak >= 2
+          ? `Benar! +${bonus} poin (Kombo x${gameState.streak} aktif!)`
+          : `Tepat sekali! +10 poin.`;
+      } else {
+        gameState.streak = 0;
+        gameState.lives--;
+        fb.className = "p-3.5 rounded-xl text-sm font-bold bg-rose-100 text-rose-900";
+        fb.textContent = `Kurang tepat! Jawaban yang benar adalah ${gameState.currentAnswer}.`;
+      }
+
+      updateGameHUD();
+
+      setTimeout(() => {
+        if (gameState.lives <= 0 || gameState.round >= gameState.maxRounds) {
+          endGame();
+        } else {
+          gameState.round++;
+          updateGameHUD();
+          generateGameQuestion();
+        }
+      }, 1250);
+    }
+
+    function updateGameHUD() {
+      const hearts = "❤️".repeat(Math.max(0, gameState.lives)) + "🖤".repeat(Math.max(0, 3 - gameState.lives));
+      document.getElementById('game-lives').textContent = hearts;
+      document.getElementById('game-round').textContent = gameState.round;
+      document.getElementById('game-score').textContent = gameState.score;
+
+      const streakBadge = document.getElementById('game-streak-badge');
+      if (gameState.streak >= 2) {
+        streakBadge.classList.remove('hidden');
+        streakBadge.textContent = `Kombo x${gameState.streak}`;
+      } else {
+        streakBadge.classList.add('hidden');
+      }
+    }
+
+    function endGame() {
+      document.getElementById('game-play-area').classList.add('hidden');
+      const endArea = document.getElementById('game-end-area');
+      endArea.classList.remove('hidden');
+
+      document.getElementById('game-final-score').textContent = gameState.score;
+      if (gameState.lives > 0) {
+        document.getElementById('game-end-icon').textContent = "🏆";
+        document.getElementById('game-end-title').textContent = "Selamat! Semua Ronde Selesai!";
+        document.getElementById('game-end-desc').textContent = `Kamu berhasil menyelesaikan 10 ronde dengan sisa ${gameState.lives} nyawa.`;
+      } else {
+        document.getElementById('game-end-icon').textContent = "💪";
+        document.getElementById('game-end-title').textContent = "Nyawa Habis! Coba Lagi!";
+        document.getElementById('game-end-desc').textContent = `Kamu bertahan sampai ronde ke-${gameState.round}. Yuk ulangi untuk mencetak skor lebih tinggi!`;
+      }
+    }
+
+    function startNewGame() {
+      gameState = {
+        round: 1,
+        maxRounds: 10,
+        lives: 3,
+        score: 0,
+        streak: 0,
+        currentAnswer: 0,
+        locked: false
+      };
+      document.getElementById('game-end-area').classList.add('hidden');
+      document.getElementById('game-play-area').classList.remove('hidden');
+      updateGameHUD();
+      generateGameQuestion();
+    }
+
+    // ============================================================
+    // 5. LATIHAN SOAL MANDIRI (10 SOAL KELAS 11)
+    // ============================================================
+    const quizQuestions = [
+      {
+        topic: "Dasar Fungsi • Domain, Kodomain & Range",
+        question: "Diketahui himpunan A = {1, 2, 3} dipetakan ke himpunan B = {2, 4, 6, 8} oleh fungsi <strong>f(x) = 2x</strong>. Himpunan daerah hasil (<em>Range</em>) dari fungsi tersebut adalah...",
+        options: [
+          "{1, 2, 3}",
+          "{2, 4, 6}",
+          "{2, 4, 6, 8}",
+          "{4, 6, 8}",
+          "{1, 2, 3, 4, 6, 8}"
+        ],
+        correct: 1,
+        explanation: "Substitusikan setiap anggota domain A ke rumus f(x) = 2x: f(1) = 2, f(2) = 4, dan f(3) = 6. Maka daerah hasilnya (Range) adalah {2, 4, 6}."
+      },
+      {
+        topic: "Syarat Fungsi",
+        question: "Manakah di antara himpunan pasangan berurutan berikut yang merupakan <strong>fungsi</strong> dari himpunan P = {a, b, c} ke Q = {1, 2, 3}?",
+        options: [
+          "{(a, 1), (b, 2), (b, 3)}",
+          "{(a, 1), (b, 1)}",
+          "{(a, 2), (b, 2), (c, 2)}",
+          "{(a, 1), (a, 2), (c, 3)}",
+          "{(b, 1), (c, 2)}"
+        ],
+        correct: 2,
+        explanation: "Syarat fungsi adalah setiap anggota domain P = {a, b, c} harus muncul tepat satu kali sebagai pasangan pertama. Pada opsi C, semua anggota (a, b, c) berpasangan dan tidak ada yang bercabang."
+      },
+      {
+        topic: "Fungsi Komposisi • (f ∘ g)(x)",
+        question: "Diketahui <strong>f(x) = 2x + 3</strong> dan <strong>g(x) = x<sup>2</sup> − 1</strong>. Rumus fungsi komposisi <strong>(f ∘ g)(x)</strong> adalah...",
+        options: [
+          "2x<sup>2</sup> + 1",
+          "2x<sup>2</sup> + 2",
+          "4x<sup>2</sup> + 12x + 8",
+          "2x<sup>2</sup> − 1",
+          "4x<sup>2</sup> + 8"
+        ],
+        correct: 0,
+        explanation: "(f ∘ g)(x) = f(g(x)) = f(x<sup>2</sup> − 1) = 2(x<sup>2</sup> − 1) + 3 = 2x<sup>2</sup> − 2 + 3 = 2x<sup>2</sup> + 1."
+      },
+      {
+        topic: "Nilai Fungsi Komposisi",
+        question: "Jika <strong>f(x) = 3x − 4</strong> dan <strong>g(x) = x + 5</strong>, maka nilai dari <strong>(g ∘ f)(2)</strong> adalah...",
+        options: [
+          "2",
+          "5",
+          "7",
+          "17",
+          "21"
+        ],
+        correct: 2,
+        explanation: "Kerjakan dari dalam: f(2) = 3(2) − 4 = 2. Kemudian hasilnya dimasukkan ke g: g(2) = 2 + 5 = 7."
+      },
+      {
+        topic: "Mencari Fungsi Awal dari Komposisi",
+        question: "Diketahui <strong>g(x) = x − 2</strong> dan <strong>(f ∘ g)(x) = 3x + 1</strong>. Rumus fungsi <strong>f(x)</strong> adalah...",
+        options: [
+          "3x − 5",
+          "3x − 1",
+          "3x + 3",
+          "3x + 5",
+          "3x + 7"
+        ],
+        correct: 4,
+        explanation: "f(g(x)) = 3x + 1 ⟹ f(x − 2) = 3x + 1. Misalkan t = x − 2 sehingga x = t + 2. Substitusi: f(t) = 3(t + 2) + 1 = 3t + 6 + 1 = 3t + 7. Jadi f(x) = 3x + 7."
+      },
+      {
+        topic: "Invers Fungsi Linear",
+        question: "Diketahui <strong>f(x) = 5x − 8</strong>. Rumus fungsi invers <strong>f<sup>-1</sup>(x)</strong> adalah...",
+        options: [
+          "<span class='frac'><span>x − 8</span><span>5</span></span>",
+          "<span class='frac'><span>x + 8</span><span>5</span></span>",
+          "<span class='frac'><span>x + 5</span><span>8</span></span>",
+          "<span class='frac'><span>8 − x</span><span>5</span></span>",
+          "5x + 8"
+        ],
+        correct: 1,
+        explanation: "Misalkan y = 5x − 8 ⟹ y + 8 = 5x ⟹ x = (y + 8) / 5. Maka f<sup>-1</sup>(x) = (x + 8) / 5."
+      },
+      {
+        topic: "Invers Fungsi Pecahan (Rasional)",
+        question: "Diketahui <strong>f(x) = <span class='frac'><span>2x − 1</span><span>x + 3</span></span></strong> dengan x ≠ −3. Rumus fungsi invers <strong>f<sup>-1</sup>(x)</strong> adalah...",
+        options: [
+          "<span class='frac'><span>3x − 1</span><span>x − 2</span></span>",
+          "<span class='frac'><span>−3x − 1</span><span>x − 2</span></span>",
+          "<span class='frac'><span>−3x + 1</span><span>x + 2</span></span>",
+          "<span class='frac'><span>3x + 1</span><span>2 − x</span></span>",
+          "<span class='frac'><span>x + 3</span><span>2x − 1</span></span>"
+        ],
+        correct: 1,
+        explanation: "Gunakan rumus f(x) = (ax + b)/(cx + d) ⟹ f<sup>-1</sup>(x) = (−dx + b)/(cx − a). Dengan a = 2, b = −1, c = 1, d = 3, diperoleh f<sup>-1</sup>(x) = (−3x − 1)/(x − 2)."
+      },
+      {
+        topic: "Nilai Invers Fungsi Eksponen",
+        question: "Jika <strong>f(x) = 3<sup>x − 1</sup> + 2</strong>, maka nilai dari <strong>f<sup>-1</sup>(11)</strong> adalah...",
+        options: [
+          "1",
+          "2",
+          "3",
+          "4",
+          "9"
+        ],
+        correct: 2,
+        explanation: "Misalkan f<sup>-1</sup>(11) = a ⟺ f(a) = 11. Maka 3<sup>a − 1</sup> + 2 = 11 ⟹ 3<sup>a − 1</sup> = 9 = 3<sup>2</sup>. Sehingga a − 1 = 2 ⟹ a = 3."
+      },
+      {
+        topic: "Invers Fungsi Bentuk Akar",
+        question: "Diketahui <strong>f(x) = <span class='sqrt-wrap'>√<span class='sqrt-radicand'>x + 4</span></span> − 1</strong> untuk x ≥ −4. Rumus dari <strong>f<sup>-1</sup>(x)</strong> adalah...",
+        options: [
+          "(x + 1)<sup>2</sup> − 4",
+          "(x − 1)<sup>2</sup> − 4",
+          "(x + 1)<sup>2</sup> + 4",
+          "(x − 1)<sup>2</sup> + 4",
+          "x<sup>2</sup> − 3"
+        ],
+        correct: 0,
+        explanation: "Misalkan y = √(x + 4) − 1 ⟹ y + 1 = √(x + 4). Kuadratkan kedua ruas: (y + 1)<sup>2</sup> = x + 4 ⟹ x = (y + 1)<sup>2</sup> − 4. Jadi f<sup>-1</sup>(x) = (x + 1)<sup>2</sup> − 4."
+      },
+      {
+        topic: "Invers dari Fungsi Komposisi",
+        question: "Diketahui <strong>f(x) = x + 2</strong> dan <strong>g(x) = 3x</strong>. Nilai dari <strong>(g ∘ f)<sup>-1</sup>(15)</strong> adalah...",
+        options: [
+          "1",
+          "3",
+          "5",
+          "7",
+          "13"
+        ],
+        correct: 1,
+        explanation: "Pertama cari (g ∘ f)(x) = g(x + 2) = 3(x + 2) = 3x + 6. Misalkan (g ∘ f)<sup>-1</sup>(15) = a ⟺ 3a + 6 = 15 ⟹ 3a = 9 ⟹ a = 3."
+      }
+    ];
+
+    let qIdx = 0;
+    let qAnswers = new Array(quizQuestions.length).fill(null);
+
+    function renderQuizPills() {
+      const box = document.getElementById('quiz-number-pills');
+      box.innerHTML = '';
+      quizQuestions.forEach((item, i) => {
+        const btn = document.createElement('button');
+        const ans = qAnswers[i];
+        let cls = "w-9 h-9 rounded-xl text-xs font-bold border transition cursor-pointer ";
+        if (i === qIdx) {
+          cls += "ring-2 ring-indigo-500 ring-offset-1 ";
+        }
+        if (ans === null) {
+          cls += "bg-white border-slate-300 text-slate-700 hover:bg-slate-100";
+        } else if (ans === item.correct) {
+          cls += "bg-emerald-600 border-emerald-600 text-white";
+        } else {
+          cls += "bg-rose-600 border-rose-600 text-white";
+        }
+        btn.className = cls;
+        btn.textContent = i + 1;
+        btn.onclick = () => {
+          qIdx = i;
+          document.getElementById('quiz-result-box').classList.add('hidden');
+          document.getElementById('quiz-active-box').classList.remove('hidden');
+          renderQuiz();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function renderQuiz() {
+      const item = quizQuestions[qIdx];
+      const chosen = qAnswers[qIdx];
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      document.getElementById('quiz-topic-badge').textContent = item.topic;
+      document.getElementById('quiz-counter').textContent = `Soal ${qIdx + 1} dari ${quizQuestions.length}`;
+      document.getElementById('quiz-question-html').innerHTML = item.question;
+      document.getElementById('quiz-progress').style.width = `${((qIdx + 1) / quizQuestions.length) * 100}%`;
+
+      const optBox = document.getElementById('quiz-options-list');
+      optBox.innerHTML = '';
+
+      item.options.forEach((optHtml, idx) => {
+        const btn = document.createElement('button');
+        let style = "w-full text-left p-4 rounded-xl border-2 transition flex items-center gap-3.5 text-sm sm:text-base cursor-pointer ";
+        if (chosen === null) {
+          style += "border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800";
+        } else if (idx === item.correct) {
+          style += "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+        } else if (idx === chosen && idx !== item.correct) {
+          style += "border-rose-500 bg-rose-50 text-rose-950";
+        } else {
+          style += "border-slate-200 bg-slate-50 text-slate-400 opacity-75";
+        }
+
+        btn.className = style;
+        btn.disabled = chosen !== null;
+        btn.onclick = () => chooseQuizOption(idx);
+
+        const badgeCls = chosen !== null && idx === item.correct
+          ? "bg-emerald-600 text-white"
+          : chosen === idx && idx !== item.correct
+          ? "bg-rose-600 text-white"
+          : "bg-slate-100 text-slate-700";
+
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ${badgeCls}">
+            ${letters[idx]}
+          </span>
+          <span>${optHtml}</span>
+        `;
+        optBox.appendChild(btn);
+      });
+
+      // Kotak Pembahasan
+      const expBox = document.getElementById('quiz-explanation-box');
+      const expTitle = document.getElementById('quiz-exp-title');
+      const expText = document.getElementById('quiz-exp-text');
+
+      if (chosen !== null) {
+        expBox.classList.remove('hidden');
+        if (chosen === item.correct) {
+          expBox.className = "mt-6 p-5 rounded-2xl border border-emerald-200 bg-emerald-50/80 text-emerald-950";
+          expTitle.textContent = "Jawaban Benar!";
+        } else {
+          expBox.className = "mt-6 p-5 rounded-2xl border border-rose-200 bg-rose-50/80 text-rose-950";
+          expTitle.textContent = `Kurang Tepat (Jawaban Benar: ${letters[item.correct]})`;
+        }
+        expText.innerHTML = `<strong>Pembahasan:</strong> ${item.explanation}`;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      document.getElementById('quiz-btn-prev').disabled = qIdx === 0;
+      document.getElementById('quiz-btn-next').textContent = qIdx === quizQuestions.length - 1 ? "Lihat Nilai Akhir" : "Selanjutnya →";
+
+      renderQuizPills();
+    }
+
+    function chooseQuizOption(idx) {
+      if (qAnswers[qIdx] !== null) return;
+      qAnswers[qIdx] = idx;
+      const totalCorrect = qAnswers.reduce((sum, ans, i) => (ans === quizQuestions[i].correct ? sum + 1 : sum), 0);
+      document.getElementById('quiz-correct-count').textContent = totalCorrect;
+      renderQuiz();
+    }
+
+    function navigateQuiz(step) {
+      const nextIdx = qIdx + step;
+      if (nextIdx >= 0 && nextIdx < quizQuestions.length) {
+        qIdx = nextIdx;
+        renderQuiz();
+      } else if (nextIdx >= quizQuestions.length) {
+        showQuizSummary();
+      }
+    }
+
+    function showQuizSummary() {
+      const totalCorrect = qAnswers.reduce((sum, ans, i) => (ans === quizQuestions[i].correct ? sum + 1 : sum), 0);
+      const totalWrong = quizQuestions.length - totalCorrect;
+      const score = totalCorrect * 10;
+
+      document.getElementById('quiz-active-box').classList.add('hidden');
+      const resBox = document.getElementById('quiz-result-box');
+      resBox.classList.remove('hidden');
+
+      document.getElementById('res-correct').textContent = totalCorrect;
+      document.getElementById('res-wrong').textContent = totalWrong;
+      document.getElementById('res-score').textContent = score;
+
+      const msg = document.getElementById('res-message');
+      if (score >= 80) {
+        msg.textContent = "Sangat baik! Kamu sudah menguasai konsep dasar fungsi, operasi komposisi, dan fungsi invers Kelas 11 dengan mantap.";
+      } else if (score >= 60) {
+        msg.textContent = "Cukup baik! Coba tinjau kembali soal yang masih keliru pada Tab 2 (Contoh & Pembahasan) lalu ulangi latihan.";
+      } else {
+        msg.textContent = "Terus berlatih! Pelajari kembali materi dasar di Tab 1 dan uji pemahamanmu lewat Mini Game di Tab 3.";
+      }
+    }
+
+    function reviewQuizAnswers() {
+      qIdx = 0;
+      document.getElementById('quiz-result-box').classList.add('hidden');
+      document.getElementById('quiz-active-box').classList.remove('hidden');
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      qIdx = 0;
+      qAnswers = new Array(quizQuestions.length).fill(null);
+      document.getElementById('quiz-correct-count').textContent = 0;
+      document.getElementById('quiz-result-box').classList.add('hidden');
+      document.getElementById('quiz-active-box').classList.remove('hidden');
+      renderQuiz();
+    }
+
+    // Inisialisasi saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      setMachinePreset(0);
+      startNewGame();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
